@@ -1,10 +1,11 @@
 name: Build FreedomChat
-on: [ push, pull_request ]
+on: [push, pull_request]
 jobs:
   build:
     # Only run on PRs if the source branch is on someone else's repo
-    if: ${{ github.event_name != 'pull_request' || github.repository != github.event.pull_request.head.repo.full_name }}
-    runs-on: ubuntu-latest
+    if: ${{ github.event_name != 'pull_request' || github.repository != 
+      github.event.pull_request.head.repo.full_name }}
+    runs-on: puzl-ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
